@@ -155,20 +155,7 @@ body.text-big table.plan{font-size:16px} body.text-big .week-day .day-plan{font-
   .print-summary th,.print-summary td{border:1px solid #999;padding:6px 8px;text-align:left;vertical-align:top}
   .print-summary .muted{color:#444}
 }
-@media (prefers-reduced-motion: reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-  .view.active{animation:none}
-  .celebration .piece{display:none}
-  .celebration .burst-card{animation:none}
-}
-body.calm{scroll-behavior:auto}
-body.calm *,body.calm *::before,body.calm *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
-body.calm .view.active{animation:none}
-body.calm .celebration .piece{display:none}
-body.calm .celebration .burst-card{animation:none}
-body.calm .beat-dot{transition:none}
-body.calm .btn:active,body.calm .week-day:active,body.calm .flashcard:active,body.calm .cal-day:active{transform:none}
+/* Motion always runs at full strength in this app — no reduced-motion handling, ever (standing rule). */
 body[data-accent="teal"]{--orange:#2dd4bf;--orange2:#5eead4}
 body[data-accent="pink"]{--orange:#f472b6;--orange2:#f9a8d4}
 body[data-accent="gold"]{--orange:#fbbf24;--orange2:#fcd34d}
@@ -186,8 +173,24 @@ body.kitty h2::after{content:" 🎀";font-size:.75em}
 .anim-bob{transform-box:fill-box;transform-origin:center;animation:bob 2.6s ease-in-out infinite}
 .anim-ball{transform-box:fill-box;transform-origin:center;animation:ballbounce 1.15s ease-in-out infinite}
 .anim-twinkle{animation:twinkle 1.9s ease-in-out infinite}
-.scroll-btns{position:fixed;right:10px;bottom:92px;display:flex;flex-direction:column;gap:8px;z-index:65}
-.scroll-btns button{width:50px;height:50px;border-radius:50%;border:2px solid var(--line);background:var(--card2);color:var(--ink);font-size:21px;cursor:pointer;box-shadow:0 6px 18px #000a}
+.scroll-btns{position:fixed;right:8px;bottom:84px;display:flex;flex-direction:column;gap:6px;z-index:65;opacity:.62;transition:opacity .3s ease}
+body.scroll-idle .scroll-btns{opacity:.22}
+.scroll-btns button{width:38px;height:38px;min-width:38px;min-height:38px;border-radius:50%;border:2px solid var(--line);background:#141c33d9;color:var(--ink);font-size:16px;cursor:pointer;box-shadow:0 4px 12px #000a;padding:0}
+#fsToggle{font-size:15px;width:38px;height:38px;min-width:38px;min-height:38px;padding:0;margin:0}
+body.in-apk #fsToggle{display:none}
+#fleetFaultFooter{bottom:78px!important}
+#confirmModal{z-index:145}
+#undoBar{position:fixed;left:12px;right:12px;bottom:78px;z-index:130;background:#16224a;border:2px solid var(--gold);border-radius:16px;padding:10px 12px;display:flex;gap:10px;align-items:center;box-shadow:0 10px 30px #000c}
+#undoBar[hidden]{display:none}
+#undoBar span{flex:1;font-weight:700}
+#undoBar .btn{min-height:44px;padding:8px 16px}
+.place-row.row-flash{animation:row-flash 1.6s ease}
+@keyframes row-flash{0%,60%{border-color:var(--gold);background:#2a2103}100%{}}
+header{transition:padding .2s ease}
+body.scrolled header{padding:6px 16px}
+body.scrolled header p{display:none}
+body.scrolled .jersey{width:38px;height:38px;font-size:19px;border-radius:11px}
+body.scrolled .jump-bar{top:52px}
 .scroll-btns button:active{transform:scale(.93)}
 .confetti-piece{position:fixed;top:-4vh;z-index:95;pointer-events:none;border-radius:2px;animation-name:cfall;animation-timing-function:linear;animation-fill-mode:forwards}
 @keyframes cfall{to{transform:translateY(112vh) rotate(680deg)}}
@@ -223,8 +226,8 @@ body.kitty h2::after{content:" 🎀";font-size:.75em}
 #placesList{max-height:330px;overflow-y:auto;scrollbar-width:thin}
 #historyList,#gameList{max-height:330px;overflow-y:auto;scrollbar-width:thin}
 #coachNotesList{max-height:300px;overflow-y:auto;scrollbar-width:thin}
-.jump-bar{position:sticky;top:78px;z-index:15;display:flex;gap:8px;overflow-x:auto;padding:8px 2px;background:#0b0f1ae0;scrollbar-width:none}
-.jump-chip{flex:0 0 auto;background:var(--card2);color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:8px 13px;font-size:15px;font-weight:700;cursor:pointer;white-space:nowrap}
+.jump-bar{position:sticky;top:78px;z-index:15;display:flex;gap:8px;overflow-x:auto;padding:8px 2px;background:#0b0f1ae0;scrollbar-width:none;scroll-snap-type:x proximity;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.jump-chip{flex:0 0 auto;background:var(--card2);color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:8px 13px;font-size:15px;font-weight:700;cursor:pointer;white-space:nowrap;scroll-snap-align:start}
 .jump-chip:active{border-color:var(--gold)}
 #dashModal{z-index:125}
 #updateModal{z-index:140}
@@ -290,7 +293,7 @@ body.kitty h2::after{content:" 🎀";font-size:.75em}
 @media(min-width:640px){.grid{grid-template-columns:repeat(4,1fr)}}
 #formPrintArea{display:none}
 @media print{
-  body.printing-forms #printSummary,body.printing-forms #printCertificate,body.printing-forms #updateModal,body.printing-forms #dashModal,body.printing-forms #cheerModal,body.printing-forms .scroll-btns{display:none!important}
+  body.printing-forms #printSummary,body.printing-forms #printCertificate,body.printing-forms #updateModal,body.printing-forms #dashModal,body.printing-forms #cheerModal,body.printing-forms .scroll-btns,body.printing-forms #confirmModal,body.printing-forms #undoBar,body.printing-forms #fleetFaultFooter{display:none!important}
   body.printing-forms #formPrintArea{display:block!important;color:#111}
   .print-card{border:3px solid #111;border-radius:16px;padding:16px;margin:0 0 18px;page-break-inside:avoid;background:#fff}
   .print-card h3{margin:0 0 10px;font-size:22px;color:#111}
@@ -312,7 +315,6 @@ body.kitty h2::after{content:" 🎀";font-size:.75em}
     <h1>Ne'ala Hoops <span id="headerMascot" aria-hidden="true">🏀</span></h1>
     <p>Train • Learn • Play — #14, let's get better today</p>
   </div>
-  <button type="button" id="fsToggle" class="text-size-btn" aria-pressed="false" aria-label="Toggle fullscreen">⛶ Fullscreen</button>
 </header>
 
 <main>
@@ -323,13 +325,13 @@ body.kitty h2::after{content:" 🎀";font-size:.75em}
     <button type="button" class="menu-card on" data-menu-btn="today" aria-pressed="true"><span class="mi" aria-hidden="true">🏠</span><b>Today</b><small>Hello, affirmation, my stats &amp; streak</small></button>
     <button type="button" class="menu-card" data-menu-btn="week" aria-pressed="false"><span class="mi" aria-hidden="true">📅</span><b>My Week</b><small>Week plan + this week's goals</small></button>
     <button type="button" class="menu-card" data-menu-btn="picks" aria-pressed="false"><span class="mi" aria-hidden="true">⭐</span><b>Picks &amp; Style</b><small>Drill of the day, coach's pick, make it hers</small></button>
-    <button type="button" class="menu-card" data-menu-btn="places" aria-pressed="false"><span class="mi" aria-hidden="true">🗺️</span><b>Places &amp; Game Day</b><small>Places map, passport &amp; Tip-Off pack list</small></button>
+    <button type="button" class="menu-card" data-menu-btn="places" aria-pressed="false"><span class="mi" aria-hidden="true">🗺️</span><b>Places &amp; Game Day</b><small>Places map, passport &amp; game-day pack list</small></button>
   </div>
-  <p class="muted small" style="margin:0 0 12px">🗂️ <b style="color:var(--ink)">NEW MENUS!</b> Every page is organized into menu cards now — tap one to open just that part. Shorter pages, everything still here!</p>
+  <p class="muted small" style="margin:0 0 12px">🗂️ <b style="color:var(--ink)">Menu cards!</b> Every page is organized into menu cards — tap one to open just that part. Shorter pages, everything still here!</p>
   <div class="card hot" data-panel="today">
     <div class="art" data-art="hero"></div>
     <h2 id="greeting">Hey Ne'ala! 👋</h2>
-    <p id="todayLine" class="muted">Loading today's plan…</p>
+    <p id="todayLine" class="muted">Here's your plan for today:</p>
     <div id="todayPlan"></div>
     <button class="btn full" data-goto="train">Start Training →</button>
   </div>
@@ -469,10 +471,14 @@ body.kitty h2::after{content:" 🎀";font-size:.75em}
     <p id="cheerCountLine" class="small" role="status" style="margin:8px 0 0"></p>
   </div>
   <div class="card" id="tipoffCard" data-panel="places">
-    <h3>🦃 Turkey Tip-Off Countdown</h3>
-    <div id="tipoffCountdown"><p class="muted">Counting the days…</p></div>
-    <p class="muted small" style="margin:6px 0 0">The Turkey Tip-Off is coming up on <b style="color:var(--ink)">Saturday, November 21, 2026</b>. A little practice each week and you'll be ready, #14! 🏀</p>
-    <h3 style="margin-top:16px">🎒 First Game Ready — Packing Checklist</h3>
+    <h3>🦃 Turkey Tip-Off — In the Books!</h3>
+    <p style="margin:4px 0"><span class="big" style="font-size:22px">You played your first tournament! 🦃🏀</span></p>
+    <p class="muted" style="margin:4px 0">The Turkey Tip-Off was November 21, 2026 — and you showed up, played brave, and cheered for your team. However the games went, that makes you a REAL player, #14. 💛</p>
+    <p class="muted" style="margin:4px 0">Favorite moment? Tell Dad about it — then keep the layup steps it inspired sharp right here:</p>
+    <button type="button" class="btn ghost full" data-drill-link="formLayupCard" style="margin-top:8px">🎬 Practice: Layup Steps — 1-2-UP!</button>
+  </div>
+  <div class="card" id="packingCard" data-panel="places">
+    <h3>🎒 Game Day Ready — Packing Checklist</h3>
     <p class="muted small" style="margin:4px 0 10px">Pack your bag the night before, one thing at a time. Check things off as they go in — your checks are saved on this device, so you can start tonight and finish in the morning.</p>
     <div id="packingList">
       <label class="check"><input type="checkbox" data-pack="jersey"><span>👕 Jersey #14 — clean and ready to wear</span></label>
@@ -599,13 +605,16 @@ body.kitty h2::after{content:" 🎀";font-size:.75em}
     <div class="form-viz"><svg viewBox="0 0 300 190" style="width:100%;height:auto;display:block" role="img" aria-label="Animated shooting form: watch the elbow tuck, the arm extend, and the ball arc into the hoop">
       <rect x="0" y="158" width="300" height="32" fill="#92400e"/>
       <rect x="264" y="34" width="6" height="38" fill="#f4f7ff"/><ellipse cx="250" cy="76" rx="15" ry="4.5" fill="none" stroke="#f472b6" stroke-width="3"/>
-      <circle cx="90" cy="66" r="11" fill="#fbbf24"/>
-      <line x1="90" y1="77" x2="90" y2="118" stroke="#f4f7ff" stroke-width="5" stroke-linecap="round"/>
-      <line x1="90" y1="118" x2="76" y2="156" stroke="#f4f7ff" stroke-width="5" stroke-linecap="round"/>
-      <line x1="90" y1="118" x2="104" y2="156" stroke="#f4f7ff" stroke-width="5" stroke-linecap="round"/>
-      <line x1="90" y1="86" x2="70" y2="104" stroke="#f4f7ff" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="90" cy="52" r="6" fill="#3b2314"/>
+      <circle cx="90" cy="66" r="11" fill="#8d5524"/>
+      <path d="M79 63 a11 11 0 0 1 22 0 z" fill="#3b2314"/>
+      <line x1="90" y1="77" x2="90" y2="118" stroke="#ff7a1a" stroke-width="9" stroke-linecap="round"/>
+      <text x="90" y="104" font-size="10" text-anchor="middle" fill="#fff" font-weight="bold">14</text>
+      <line x1="90" y1="118" x2="76" y2="156" stroke="#1e3a8a" stroke-width="6" stroke-linecap="round"/>
+      <line x1="90" y1="118" x2="104" y2="156" stroke="#1e3a8a" stroke-width="6" stroke-linecap="round"/>
+      <line x1="90" y1="86" x2="70" y2="104" stroke="#8d5524" stroke-width="5" stroke-linecap="round"/>
       <g><animateTransform attributeName="transform" type="rotate" values="-24 90 84; 26 90 84; -24 90 84" dur="3s" repeatCount="indefinite"/>
-        <line x1="90" y1="84" x2="116" y2="66" stroke="#f4f7ff" stroke-width="5" stroke-linecap="round"/></g>
+        <line x1="90" y1="84" x2="116" y2="66" stroke="#8d5524" stroke-width="5" stroke-linecap="round"/></g>
       <circle r="8" fill="#ff7a1a" stroke="#0b1020" stroke-width="1.5"><animateMotion path="M118,58 C 168,6 218,26 250,70" dur="3s" repeatCount="indefinite"/></circle>
     </svg></div>
     <p style="margin:8px 0 2px"><b>B</b>alance — feet shoulder-width, knees soft. <b>E</b>yes — on the rim, not the ball. <b>E</b>lbow — tucked under the ball like a shelf. <b>F</b>ollow through — wrist snaps, fingers wave goodbye to the ball. Watch the arm in the picture: up, extend, snap!</p>
@@ -615,14 +624,17 @@ body.kitty h2::after{content:" 🎀";font-size:.75em}
     <h3>🎬 Form Studio — Low Dribble, Eyes Up</h3>
     <div class="form-viz"><svg viewBox="0 0 300 190" style="width:100%;height:auto;display:block" role="img" aria-label="Animated dribbling form: ball bouncing low by the side, head and eyes up">
       <rect x="0" y="158" width="300" height="32" fill="#92400e"/>
-      <text x="150" y="26" font-size="21" text-anchor="middle">👀 EYES UP!</text>
+      <text x="150" y="26" font-size="21" text-anchor="middle" fill="#fbbf24" font-weight="bold">👀 EYES UP!</text>
       <line x1="150" y1="34" x2="150" y2="52" stroke="#4ade80" stroke-width="3" stroke-dasharray="4 3"/>
-      <circle cx="150" cy="66" r="11" fill="#fbbf24"/>
-      <line x1="150" y1="77" x2="138" y2="112" stroke="#f4f7ff" stroke-width="5" stroke-linecap="round"/>
-      <line x1="138" y1="112" x2="120" y2="156" stroke="#f4f7ff" stroke-width="5" stroke-linecap="round"/>
-      <line x1="138" y1="112" x2="164" y2="156" stroke="#f4f7ff" stroke-width="5" stroke-linecap="round"/>
-      <line x1="146" y1="84" x2="182" y2="104" stroke="#f4f7ff" stroke-width="5" stroke-linecap="round"/>
-      <line x1="146" y1="84" x2="118" y2="98" stroke="#f4f7ff" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="150" cy="52" r="6" fill="#3b2314"/>
+      <circle cx="150" cy="66" r="11" fill="#8d5524"/>
+      <path d="M139 63 a11 11 0 0 1 22 0 z" fill="#3b2314"/>
+      <line x1="150" y1="77" x2="138" y2="112" stroke="#ff7a1a" stroke-width="9" stroke-linecap="round"/>
+      <text x="145" y="101" font-size="10" text-anchor="middle" fill="#fff" font-weight="bold">14</text>
+      <line x1="138" y1="112" x2="120" y2="156" stroke="#1e3a8a" stroke-width="6" stroke-linecap="round"/>
+      <line x1="138" y1="112" x2="164" y2="156" stroke="#1e3a8a" stroke-width="6" stroke-linecap="round"/>
+      <line x1="146" y1="84" x2="182" y2="104" stroke="#8d5524" stroke-width="5" stroke-linecap="round"/>
+      <line x1="146" y1="84" x2="118" y2="98" stroke="#8d5524" stroke-width="5" stroke-linecap="round"/>
       <circle cx="188" r="9" fill="#ff7a1a" stroke="#0b1020" stroke-width="1.5"><animate attributeName="cy" values="106;152;106" dur="0.72s" repeatCount="indefinite"/></circle>
     </svg></div>
     <p style="margin:8px 0 2px">Stay LOW like you are sitting in a chair, ball bouncing by your side below your knee, fingertips pushing it down — and your eyes stay UP the whole time, just like the picture. If you can see Dad's hand signals, you are doing it right!</p>
@@ -639,6 +651,7 @@ body.kitty h2::after{content:" 🎀";font-size:.75em}
       <text x="66" y="150" font-size="13" text-anchor="middle" fill="#f4f7ff" font-weight="bold">1</text>
       <text x="106" y="142" font-size="13" text-anchor="middle" fill="#f4f7ff" font-weight="bold">2</text>
       <text x="146" y="150" font-size="13" text-anchor="middle" fill="#f4f7ff" font-weight="bold">UP!</text>
+      <g><circle cx="200" cy="96" r="5" fill="#3b2314"/><circle cx="200" cy="107" r="9" fill="#8d5524"/><path d="M191 104 a9 9 0 0 1 18 0 z" fill="#3b2314"/><line x1="200" y1="116" x2="200" y2="138" stroke="#ff7a1a" stroke-width="8" stroke-linecap="round"/><line x1="200" y1="121" x2="222" y2="106" stroke="#8d5524" stroke-width="5" stroke-linecap="round"/><line x1="200" y1="138" x2="188" y2="156" stroke="#1e3a8a" stroke-width="5" stroke-linecap="round"/><line x1="200" y1="138" x2="214" y2="152" stroke="#1e3a8a" stroke-width="5" stroke-linecap="round"/></g>
       <circle r="8" fill="#ff7a1a" stroke="#0b1020" stroke-width="1.5"><animateMotion path="M150,116 C 192,58 224,52 250,70" dur="1.8s" repeatCount="indefinite"/></circle>
     </svg></div>
     <p style="margin:8px 0 2px">Right-side layup: step <b>1</b> with your right foot, step <b>2</b> with your left, then drive your RIGHT knee <b>UP</b> and lay the ball softly off the backboard square. Say it while you go: "one — two — UP!" Left side flips the feet.</p>
@@ -650,14 +663,17 @@ body.kitty h2::after{content:" 🎀";font-size:.75em}
       <rect x="0" y="158" width="300" height="32" fill="#92400e"/>
       <line x1="60" y1="152" x2="240" y2="152" stroke="#4ade80" stroke-width="3" stroke-dasharray="6 5"/>
       <g><animateTransform attributeName="transform" type="translate" values="-38 0; 38 0; -38 0" dur="2.6s" repeatCount="indefinite"/>
-        <circle cx="150" cy="62" r="11" fill="#fbbf24"/>
-        <line x1="150" y1="73" x2="150" y2="106" stroke="#f4f7ff" stroke-width="5" stroke-linecap="round"/>
-        <line x1="150" y1="80" x2="112" y2="94" stroke="#f4f7ff" stroke-width="5" stroke-linecap="round"/>
-        <line x1="150" y1="80" x2="188" y2="94" stroke="#f4f7ff" stroke-width="5" stroke-linecap="round"/>
-        <line x1="150" y1="106" x2="128" y2="132" stroke="#f4f7ff" stroke-width="5" stroke-linecap="round"/>
-        <line x1="128" y1="132" x2="124" y2="156" stroke="#f4f7ff" stroke-width="5" stroke-linecap="round"/>
-        <line x1="150" y1="106" x2="172" y2="132" stroke="#f4f7ff" stroke-width="5" stroke-linecap="round"/>
-        <line x1="172" y1="132" x2="176" y2="156" stroke="#f4f7ff" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="150" cy="48" r="6" fill="#3b2314"/>
+        <circle cx="150" cy="62" r="11" fill="#8d5524"/>
+        <path d="M139 59 a11 11 0 0 1 22 0 z" fill="#3b2314"/>
+        <line x1="150" y1="73" x2="150" y2="106" stroke="#ff7a1a" stroke-width="9" stroke-linecap="round"/>
+        <text x="150" y="97" font-size="10" text-anchor="middle" fill="#fff" font-weight="bold">14</text>
+        <line x1="150" y1="80" x2="112" y2="94" stroke="#8d5524" stroke-width="5" stroke-linecap="round"/>
+        <line x1="150" y1="80" x2="188" y2="94" stroke="#8d5524" stroke-width="5" stroke-linecap="round"/>
+        <line x1="150" y1="106" x2="128" y2="132" stroke="#1e3a8a" stroke-width="6" stroke-linecap="round"/>
+        <line x1="128" y1="132" x2="124" y2="156" stroke="#1e3a8a" stroke-width="6" stroke-linecap="round"/>
+        <line x1="150" y1="106" x2="172" y2="132" stroke="#1e3a8a" stroke-width="6" stroke-linecap="round"/>
+        <line x1="172" y1="132" x2="176" y2="156" stroke="#1e3a8a" stroke-width="6" stroke-linecap="round"/>
       </g>
     </svg></div>
     <p style="margin:8px 0 2px">Butt down, chest up, arms WIDE like a wall. Push and slide — your feet glide side to side and never cross, just like the picture. Stay in front of your player and make them go around you!</p>
@@ -914,7 +930,7 @@ body.kitty h2::after{content:" 🎀";font-size:.75em}
         <circle id="donutFg" cx="48" cy="48" r="38" fill="none" stroke="#38bdf8" stroke-width="13" stroke-linecap="round" stroke-dasharray="238.76" stroke-dashoffset="238.76" transform="rotate(-90 48 48)" style="transition:stroke-dashoffset 1s ease"/>
         <text id="donutPct" x="48" y="54" text-anchor="middle" font-size="19" font-weight="bold" fill="#f4f7ff">—</text>
       </svg>
-      <p class="muted small" style="margin:0">This ring fills up with your real shooting % from your Practice Log. More makes = more ring! Log a practice and watch it grow. 🎯</p>
+      <p class="muted small" style="margin:0">This ring fills up with your real shooting % — Practice Log and Shot Log counted together, the same number your Dashboard shows. More makes = more ring! 🎯</p>
     </div>
   </div>
   <div class="card" id="recordsCard" data-panel="stats">
@@ -993,6 +1009,12 @@ body.kitty h2::after{content:" 🎀";font-size:.75em}
     </div>
     <input type="file" id="importFile" accept=".json,application/json" hidden>
     <p id="backupMsg" class="small" role="status" style="margin:10px 0 0"></p>
+    <h3 style="margin-top:16px">♻️ Safety Snapshot (App)</h3>
+    <p class="muted small" style="margin:4px 0 10px">The app quietly saves a safety snapshot of her progress as she plays. If something ever looks wrong, restore the last snapshot here — it replaces what's on this device, so the button asks first.</p>
+    <div class="timer-row">
+      <button type="button" class="btn ghost" id="fleetRestoreBtn">♻️ Restore Last Safety Snapshot</button>
+    </div>
+    <p id="fleetRestoreMsg" class="small" role="status" style="margin:8px 0 0"></p>
     <div id="importPreview" class="week-editor" hidden>
       <h3 style="margin-top:0">👀 Preview This Backup First</h3>
       <p class="small muted" style="margin:4px 0 10px">Here's what's inside the file, next to what's on this device right now. Importing <b style="color:var(--ink)">replaces</b> everything on this device with the backup.</p>
@@ -1093,18 +1115,27 @@ body.kitty h2::after{content:" 🎀";font-size:.75em}
   <div class="update-card">
     <div class="update-ball" aria-hidden="true">🏀</div>
     <h2 id="updateTitle">🎉 NEW UPDATE, Ne'ala!</h2>
-    <p class="big" style="font-size:19px;margin:6px 0">NEW: <b>PRINTABLE</b> Form Cards — your Form Studio, <b>ON PAPER</b>! 🖨️</p>
+    <p class="big" style="font-size:19px;margin:6px 0">NEW in <b>v1.1.0</b>: Printing &amp; Backups that <b>really work</b>! 🖨️💾</p>
     <div class="update-list">
-      <p style="margin:5px 0">🖨️ <b>PRINTABLE FORM CARDS</b> — print the Form Studio pictures for the FRIDGE &amp; your PRACTICE BAG (Train &gt; Form Studio)</p>
-      <p style="margin:5px 0">🎬 <b>ALL 4 FORMS</b> — B.E.E.F. shooting, Low Dribble, Layup Steps &amp; Defensive Slide, each with its cues</p>
-      <p style="margin:5px 0">🧲 <b>ONE OR ALL</b> — print a single card or the whole set in one tap</p>
-      <p style="margin:5px 0">🎯 Plus the Shot Log, the Coach's Plan Editor &amp; all your games</p>
+      <p style="margin:5px 0">🖨️ <b>PRINTING WORKS</b> — Form Cards, your summary &amp; certificates open the real print / save-as-PDF screen</p>
+      <p style="margin:5px 0">💾 <b>BACKUPS SAVE</b> — Export Backup &amp; the practice CSV land as real files in Downloads</p>
+      <p style="margin:5px 0">🗑️ <b>DELETE ASKS FIRST</b> — and Undo brings a practice right back if you change your mind</p>
+      <p style="margin:5px 0">🦃 Plus your <b>Turkey Tip-Off memory card</b> — your first tournament is in the books!</p>
     </div>
     <button type="button" class="btn full" id="updateGoBtn" style="margin-top:8px">📊 See My Dashboard!</button>
     <button type="button" class="btn ghost full" id="updateCloseBtn" style="margin-top:8px">Maybe Later</button>
   </div>
 </div>
+<div id="undoBar" hidden role="status"><span id="undoMsg"></span><button type="button" class="btn" id="undoBtn">↩️ Undo</button></div>
+<div class="update-modal" id="confirmModal" hidden role="dialog" aria-modal="true" aria-labelledby="confirmText">
+  <div class="update-card">
+    <p id="confirmText" style="font-size:17px;line-height:1.5"></p>
+    <button type="button" class="btn full" id="confirmYesBtn">Yes, do it</button>
+    <button type="button" class="btn ghost full" id="confirmNoBtn" style="margin-top:8px">No — keep it</button>
+  </div>
+</div>
 <div class="scroll-btns">
+  <button type="button" id="fsToggle" aria-pressed="false" aria-label="Toggle fullscreen" title="Fullscreen">⛶</button>
   <button type="button" id="scrollTopBtn" aria-label="Scroll to the top of the page">⬆️</button>
   <button type="button" id="scrollBotBtn" aria-label="Scroll to the bottom of the page">⬇️</button>
 </div>
@@ -1259,7 +1290,8 @@ function normalizeData(d){
   d.flashcardsKnown=Array.isArray(d.flashcardsKnown)?d.flashcardsKnown.filter(id=>FLASHCARDS.some(c=>c.id===id)):[];
   d.storyBest=(typeof d.storyBest==="number"&&d.storyBest>=0&&d.storyBest<=STORY.qs.length)?Math.floor(d.storyBest):0;
   d.textSize=(d.textSize==="big"||d.textSize==="normal")?d.textSize:"normal";
-  d.calmMode=d.calmMode===true;
+  d.lastDashDay=typeof d.lastDashDay==="string"?d.lastDashDay:"";
+  delete d.calmMode;
   d.gearCheck=(d.gearCheck&&typeof d.gearCheck==="object"&&!Array.isArray(d.gearCheck))?{ball:!!d.gearCheck.ball,hoop:!!d.gearCheck.hoop,shoes:!!d.gearCheck.shoes}:{};
   d.packingCheck=(d.packingCheck&&typeof d.packingCheck==="object"&&!Array.isArray(d.packingCheck))?{jersey:!!d.packingCheck.jersey,shorts:!!d.packingCheck.shorts,shoes:!!d.packingCheck.shoes,water:!!d.packingCheck.water,snack:!!d.packingCheck.snack,ball:!!d.packingCheck.ball,hair:!!d.packingCheck.hair}:{};
   d.lastExportAt=(typeof d.lastExportAt==="string")?d.lastExportAt:null;
@@ -1290,7 +1322,7 @@ function normalizeWeeklyGoals(g){
   const minutes=(typeof s.minutes==="number"&&isFinite(s.minutes))?Math.min(300,Math.max(5,Math.floor(s.minutes))):WEEKLY_GOALS_DEFAULT.minutes;
   return{sessions,minutes};
 }
-function load(){try{const d=normalizeData(JSON.parse(localStorage.getItem(KEY)));if(d)return d;}catch(e){}return{sessions:[],lessonsDone:[],quizBest:{iq:0,math:0,miller:0,positions:0,rules2:0,clark:0},weeklyPlanOverrides:{},weeklyPlanDetails:{},shotLog:{},flashcardsKnown:[],storyBest:0,textSize:"normal",calmMode:false,gearCheck:{},packingCheck:{},lastExportAt:null,coachNotes:[],games:[],weeklyGoals:{...WEEKLY_GOALS_DEFAULT},favoriteDrills:[],accent:"orange",mascot:"🏀",kittyMode:false,shootBest:0,placesVisited:[],seenUpdate:null,hotspotBest:0,blitzBest:0,memoryBest:0,diceStars:0,buzzerBest:0,handsBest:0,colorBest:0,cheerCount:0,jersey:{color:"sky",trim:"white",style:"classic"},diceDay:{date:"",text:"",done:false},champBest:0,champBestDate:null,soundOn:true,metronomeBpm:80,shots:[],createdAt:new Date().toISOString()};}
+function load(){try{const d=normalizeData(JSON.parse(localStorage.getItem(KEY)));if(d)return d;}catch(e){}return{sessions:[],lessonsDone:[],quizBest:{iq:0,math:0,miller:0,positions:0,rules2:0,clark:0},weeklyPlanOverrides:{},weeklyPlanDetails:{},shotLog:{},flashcardsKnown:[],storyBest:0,textSize:"normal",lastDashDay:"",gearCheck:{},packingCheck:{},lastExportAt:null,coachNotes:[],games:[],weeklyGoals:{...WEEKLY_GOALS_DEFAULT},favoriteDrills:[],accent:"orange",mascot:"🏀",kittyMode:false,shootBest:0,placesVisited:[],seenUpdate:null,hotspotBest:0,blitzBest:0,memoryBest:0,diceStars:0,buzzerBest:0,handsBest:0,colorBest:0,cheerCount:0,jersey:{color:"sky",trim:"white",style:"classic"},diceDay:{date:"",text:"",done:false},champBest:0,champBestDate:null,soundOn:true,metronomeBpm:80,shots:[],createdAt:new Date().toISOString()};}
 let state=load();
 const DAY_NAMES=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 let editingDow=null;
@@ -1326,15 +1358,8 @@ function applyPlanPreset(key){
 }
 function save(){localStorage.setItem(KEY,JSON.stringify(state));}
 /* ================= COMFY READING (cycle 12) + COMFORT ROUND 2 (cycle 31) ================= */
-function systemPrefersReducedMotion(){try{return !!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);}catch(e){return false;}}
-function prefersReducedMotion(){return systemPrefersReducedMotion();}
-function scrollBehavior(){return prefersReducedMotion()?"auto":"smooth";}
-function calmIsOn(){return false;}
-function applyCalmMode(){
-  document.body.classList.remove("calm");
-  document.documentElement.dataset.calm="off";
-}
-function setCalmMode(on){state.calmMode=false;save();applyCalmMode();}
+/* Standing rule: motion always runs at full strength — no reduced-motion handling, no calm mode. */
+function scrollBehavior(){return "smooth";}
 function applyTextSize(){
   document.body.classList.add("text-big");
   document.documentElement.dataset.textSize="big";
@@ -1378,23 +1403,29 @@ const DASH_TIPS=[
 let dashTipIdx=0;
 function whatsNewList(){
   return [
-   ["🖨️","<b>Printable Form Cards</b> — the Form Studio on paper for the fridge &amp; practice bag (Train &gt; Form Studio)"],
-   ["🎯","<b>Shot Log</b> — MAKE/MISS taps per drill with running percentages (Log)"],
-   ["📅","<b>Coach's Plan Editor</b> — Dad builds your week: focus, minutes, drills &amp; notes (Home &gt; My Week)"],
-   ["🎮","<b>Buzzer Beater, Quick Hands &amp; Color Court</b> — still racing in Train &gt; Games"],
-   ["🎬","<b>Form Studio</b> — animated form visuals (Train)"],
-   ["👕","<b>Jersey Designer</b> — your #14 jersey, your design (Home &gt; Picks &amp; Style)"]
+   ["🖨️","<b>Printing really prints</b> — Form Cards, your summary &amp; certificates open the real print / save-as-PDF screen in the app"],
+   ["💾","<b>Backups &amp; CSV really save</b> — they land as real files in Downloads, and the app only says ✅ after the file is saved"],
+   ["🗑️","<b>Delete asks first</b> — deleting a practice double-checks with you, and Undo brings it right back"],
+   ["⬅️","<b>Back button behaves</b> — it closes pop-ups and returns Home first instead of leaving the app"],
+   ["🦃","<b>Turkey Tip-Off memory card</b> — your first tournament is in the books, with the layup drill it inspired"],
+   ["🎯","<b>One shooting number</b> — Dashboard and your Shooting Ring now count Practice Log + Shot Log together"]
   ].map(x=>`<p style="margin:5px 0">${x[0]} ${x[1]}</p>`).join("");
+}
+function combinedShooting(){
+  const t=totals(state);let m=t.makes,a=t.attempts;
+  const log=state.shotLog||{};
+  for(const k in log){m+=+log[k].m||0;a+=+log[k].a||0;}
+  return{m:m,a:a,pct:a?Math.round(100*m/a):0};
 }
 function renderDashboard(){
   const t=totals(state),streak=streakOf(state.sessions),p=weeklyGoalProgress();
-  const fg=t.attempts?Math.round(100*t.makes/t.attempts):0;
+  const fg=combinedShooting().pct;
   const earned=BADGES.filter(b=>b.test(state));
   const next=BADGES.find(b=>!b.test(state));
   const last=[...state.sessions].sort((a,b)=>String(b.date).localeCompare(String(a.date)))[0];
   const tiles=[
    ["🔥",streak,"day streak"],["🏀",p.count,"practices this week"],["⏱️",t.minutes,"total minutes"],
-   ["🎯",fg,"% shooting"],["🏅",earned.length,"of "+BADGES.length+" badges"],["🧳",state.placesVisited.length,"of 14 places"]
+   ["🎯",fg,"% shooting (all)"],["🏅",earned.length,"of "+BADGES.length+" badges"],["🧳",state.placesVisited.length,"of 14 places"]
   ];
   const ds=$("dashStats");
   if(ds)ds.innerHTML=tiles.map(x=>`<div class="dash-stat"><b><span class="count-up" data-count="${x[1]}">0</span></b>${x[0]} <span>${x[2]}</span></div>`).join("");
@@ -1411,7 +1442,6 @@ function renderDashboard(){
 function runCountUps(){
   document.querySelectorAll("#dashStats .count-up").forEach(el=>{
     const target=parseInt(el.dataset.count||"0",10)||0;
-    if(prefersReducedMotion()){el.textContent=target;return;}
     const t0=performance.now();
     const tick=n=>{const k=Math.min(1,(n-t0)/650);el.textContent=Math.round(target*k);if(k<1)requestAnimationFrame(tick);};
     requestAnimationFrame(tick);
@@ -1420,11 +1450,13 @@ function runCountUps(){
 function showDashboard(){
   const m=$("dashModal");if(!m)return;
   renderDashboard();
+  state.lastDashDay=dayStr(new Date());save();
   m.hidden=false;
+  nealaSyncNav();
   runCountUps();
 }
 function closeDashboard(action){
-  const m=$("dashModal");if(m)m.hidden=true;
+  const m=$("dashModal");if(m)m.hidden=true;nealaSyncNav();
   if(action==="train"){goto("train");}
   else if(action==="game"){goto("train");openPanel("train","games");setTimeout(()=>{const c=$("hotspotCard");if(c)c.scrollIntoView({behavior:scrollBehavior(),block:"start"});},90);}
   else if(action==="places"){goto("home");openPanel("home","places");setTimeout(()=>{const c=$("placesCard");if(c)c.scrollIntoView({behavior:scrollBehavior(),block:"start"});},90);}
@@ -1434,7 +1466,7 @@ function renderJumpChips(){
   const view=document.querySelector(".view.active");
   if(!view){bar.innerHTML="";return;}
   const cards=[...view.querySelectorAll(".card")].filter(c=>c.querySelector("h3")&&!c.parentElement.closest(".card")&&!c.closest(".panel-off"));
-  bar.innerHTML=cards.slice(0,9).map((c,i)=>`<button type="button" class="jump-chip" data-jump="${i}">${escapeHtml((c.querySelector("h3").textContent||"Section").trim())}</button>`).join("");
+  bar.innerHTML=cards.slice(0,9).map((c,i)=>{const full=(c.querySelector("h3").textContent||"Section").trim();let label=full.replace(/^[^A-Za-z0-9]+/,"").trim()||full;if(label.length>20){const cut=label.slice(0,20),sp=cut.lastIndexOf(" ");label=(sp>8?cut.slice(0,sp):cut)+"…";}return `<button type="button" class="jump-chip" data-jump="${i}" title="${escapeHtml(full)}">${escapeHtml(label)}</button>`;}).join("");
   bar.querySelectorAll("[data-jump]").forEach((btn,i)=>btn.addEventListener("click",()=>{cards[i].scrollIntoView({behavior:scrollBehavior(),block:"start"});}));
 }
 function renderTrophyShelf(){
@@ -1446,7 +1478,7 @@ const HS_SPOTS=[[45,150],[95,78],[150,52],[205,78],[255,150]];
 const HS={timer:null,left:30,hits:0,target:-1,active:false};
 function hsDraw(){
   const el=$("hsCourt");if(!el)return;
-  el.innerHTML=`<svg viewBox="0 0 300 190" style="width:100%;height:auto;display:block;background:#14532d;border-radius:14px;border:1px solid var(--line)" role="img" aria-label="Mini basketball court with five spots"><rect x="6" y="6" width="288" height="178" rx="10" fill="none" stroke="#fbbf24" stroke-width="2"/><line x1="150" y1="40" x2="150" y2="184" stroke="#fbbf2455" stroke-width="2"/><rect x="118" y="6" width="64" height="34" fill="none" stroke="#fbbf24" stroke-width="2"/><circle cx="150" cy="24" r="7" fill="none" stroke="#f472b6" stroke-width="3"/>${HS_SPOTS.map((p,i)=>`<g class="hs-spot ${HS.active&&HS.target===i?"hot":""}" data-hs="${i}" transform="translate(${p[0]},${p[1]})" role="button" aria-label="Court spot ${i+1}" tabindex="0"><circle r="16"/><text y="5" font-size="13" text-anchor="middle" fill="#fff" font-weight="bold">${i+1}</text></g>`).join("")}</svg>`;
+  el.innerHTML=`<svg viewBox="0 0 300 190" style="width:100%;height:auto;display:block;background:#b5792f;border-radius:14px;border:1px solid var(--line)" role="img" aria-label="Mini basketball court with five spots"><rect x="0" y="47.5" width="300" height="47.5" fill="#bd8438"/><rect x="0" y="142.5" width="300" height="47.5" fill="#bd8438"/><g stroke="#9a6524" stroke-width="1" opacity="0.55"><line x1="0" y1="47.5" x2="300" y2="47.5"/><line x1="0" y1="95" x2="300" y2="95"/><line x1="0" y1="142.5" x2="300" y2="142.5"/></g><rect x="6" y="6" width="288" height="178" rx="10" fill="none" stroke="#f8fafc" stroke-width="2"/><line x1="150" y1="40" x2="150" y2="184" stroke="#f8fafc88" stroke-width="2"/><rect x="118" y="6" width="64" height="34" fill="#1e3a8a" stroke="#ff7a1a" stroke-width="2"/><path d="M118 40 A 34 20 0 0 0 182 40" fill="none" stroke="#f8fafc" stroke-width="2"/><circle cx="150" cy="24" r="7" fill="none" stroke="#f472b6" stroke-width="3"/>${HS_SPOTS.map((p,i)=>`<g class="hs-spot ${HS.active&&HS.target===i?"hot":""}" data-hs="${i}" transform="translate(${p[0]},${p[1]})" role="button" aria-label="Court spot ${i+1}" tabindex="0"><circle r="16"/><text y="5" font-size="13" text-anchor="middle" fill="#fff" font-weight="bold">${i+1}</text></g>`).join("")}</svg>`;
   const sc=$("hsScore");if(sc)sc.textContent=`Hits: ${HS.hits} • Time: ${Math.ceil(HS.left)} • 🏆 Best: ${state.hotspotBest||0}`;
 }
 function hsNewTarget(){let n;do{n=Math.floor(Math.random()*HS_SPOTS.length);}while(n===HS.target);HS.target=n;hsDraw();}
@@ -1565,22 +1597,22 @@ function diceRoll(){
   },90);
 }
 /* ================= PLACES TO PLAY (2026-10-30 update) ================= */
-const UPDATE_VERSION="printables-2026-11";
+const UPDATE_VERSION="v1.1.0";
 const PLACES=[
- {id:"bocek",n:"Bocek Recreation Center",t:"🏠 Rec Center Gym",dist:1.7,x:172,y:184,addr:"3000 E Madison St, Baltimore",phone:"410-563-6379",note:"Indoor gym at Bocek Park — leagues, open gym and after-school fun in East Baltimore."},
- {id:"herringrun",n:"Herring Run Park Courts — Hall Springs",t:"🌳 Outdoor Courts",dist:1.9,x:152,y:120,addr:"Argonne Dr, Herring Run Park, Baltimore",phone:"",note:"Outdoor courts in giant Herring Run Park — shoot around, then explore the trails, stream and bridges!"},
- {id:"clifton",n:"Clifton Park Basketball Court",t:"🌳 Outdoor Court",dist:2.0,x:135,y:162,addr:"2027 Sinclair Ln, Baltimore",phone:"",note:"Outdoor court in Clifton Park, by the golf course, lake and walking trails."},
- {id:"baker",n:"Virginia S. Baker Recreation Center",t:"🏠 Rec Center Gym",dist:2.5,x:147,y:196,addr:"2601 E Baltimore St (Patterson Park)",phone:"410-396-9156",note:"Indoor gym inside Patterson Park — and outside there's a huge park with fields, a boat lake and the famous Pagoda!"},
- {id:"coldstream",n:"Coldstream Recreation Center",t:"🏠 Rec Center Gym",dist:2.6,x:129,y:144,addr:"1401 Fillmore St, Baltimore",phone:"410-396-6746",note:"Indoor gym near the Lake Montebello walking loop — warm up with a lap around the water!"},
- {id:"weinberg",n:"The Weinberg Y in Waverly",t:"💪 YMCA",dist:2.8,x:117,y:129,addr:"900 E 33rd St, Baltimore",phone:"410-889-9622",note:"A big Y with a gym, youth sports and family programs. A grown-up needs a membership or guest pass."},
- {id:"cecilkirk",n:"Cecil-Kirk Recreation Center",t:"🏠 Rec Center Gym",dist:3.0,x:112,y:162,addr:"909 E 22nd St, Baltimore",phone:"410-396-6750",note:"City rec center gym in East Baltimore — open gym, leagues and after-school programs."},
- {id:"greenmount",n:"Greenmount Recreation Center",t:"🏠 Rec Center Gym",dist:3.2,x:96,y:150,addr:"2304 Greenmount Ave, Baltimore",phone:"410-396-6708",note:"City rec center gym that's open seven days a week — lots of chances to play!"},
- {id:"carter",n:"Walter P. Carter Recreation Center",t:"🏠 Rec Center Gym",dist:3.3,x:129,y:108,addr:"820 E 43rd St, Baltimore",phone:"410-396-6271",note:"Rec center gym up by Morgan State — gym time plus youth programs."},
- {id:"uahouse",n:"UA House at Fayette",t:"⭐ Youth Center",dist:3.3,x:117,y:198,addr:"1100 E Fayette St, Baltimore",phone:"",note:"Youth center run by Living Classrooms (once Carmelo Anthony's center!) with sports and after-school programs — a grown-up signs you up."},
- {id:"marshall",n:"Robert C. Marshall Recreation Center",t:"🏠 Rec Center Gym",dist:4.4,x:100,y:180,addr:"1201 Pennsylvania Ave, Baltimore",phone:"410-396-8490",note:"Indoor courts and youth leagues in Upton, plus free youth meals on weekday afternoons."},
- {id:"druidhill",n:"Druid Hill Park Basketball Courts",t:"🌳 Outdoor Courts",dist:4.5,x:84,y:132,addr:"Druid Hill Park, Baltimore",phone:"",note:"Famous outdoor courts in Druid Hill Park — right by the Maryland Zoo! Games here are legendary."},
- {id:"parkvilley",n:"The Y in Parkville",t:"💪 YMCA",dist:5.8,x:187,y:57,addr:"8910 Waltham Woods Rd, Parkville",phone:"410-663-1300",note:"A huge Y with open gym and pickup basketball. A grown-up needs a membership or guest pass."},
- {id:"backriver",n:"Back River Community Center",t:"🦁 Lady Lions Home!",dist:7.0,x:273,y:182,addr:"801 Back River Neck Rd, Essex",phone:"410-887-0217",note:"HOME of the Baltimore Lady Lions girls' program — and the Turkey Tip-Off! Indoor courts and nightly girls' practices."}
+ {id:"bocek",n:"Bocek Recreation Center",t:"🏠 Rec Center Gym",dist:1.7,x:196,y:196,addr:"3000 E Madison St, Baltimore",phone:"410-563-6379",note:"Indoor gym at Bocek Park — leagues, open gym and after-school fun in East Baltimore."},
+ {id:"herringrun",n:"Herring Run Park Courts — Hall Springs",t:"🌳 Outdoor Courts",dist:1.9,x:168,y:104,addr:"Argonne Dr, Herring Run Park, Baltimore",phone:"",note:"Outdoor courts in giant Herring Run Park — shoot around, then explore the trails, stream and bridges!"},
+ {id:"clifton",n:"Clifton Park Basketball Court",t:"🌳 Outdoor Court",dist:2.0,x:128,y:168,addr:"2027 Sinclair Ln, Baltimore",phone:"",note:"Outdoor court in Clifton Park, by the golf course, lake and walking trails."},
+ {id:"baker",n:"Virginia S. Baker Recreation Center",t:"🏠 Rec Center Gym",dist:2.5,x:160,y:232,addr:"2601 E Baltimore St (Patterson Park)",phone:"410-396-9156",note:"Indoor gym inside Patterson Park — and outside there's a huge park with fields, a boat lake and the famous Pagoda!"},
+ {id:"coldstream",n:"Coldstream Recreation Center",t:"🏠 Rec Center Gym",dist:2.6,x:104,y:128,addr:"1401 Fillmore St, Baltimore",phone:"410-396-6746",note:"Indoor gym near the Lake Montebello walking loop — warm up with a lap around the water!"},
+ {id:"weinberg",n:"The Weinberg Y in Waverly",t:"💪 YMCA",dist:2.8,x:76,y:96,addr:"900 E 33rd St, Baltimore",phone:"410-889-9622",note:"A big Y with a gym, youth sports and family programs. A grown-up needs a membership or guest pass."},
+ {id:"cecilkirk",n:"Cecil-Kirk Recreation Center",t:"🏠 Rec Center Gym",dist:3.0,x:84,y:168,addr:"909 E 22nd St, Baltimore",phone:"410-396-6750",note:"City rec center gym in East Baltimore — open gym, leagues and after-school programs."},
+ {id:"greenmount",n:"Greenmount Recreation Center",t:"🏠 Rec Center Gym",dist:3.2,x:52,y:140,addr:"2304 Greenmount Ave, Baltimore",phone:"410-396-6708",note:"City rec center gym that's open seven days a week — lots of chances to play!"},
+ {id:"carter",n:"Walter P. Carter Recreation Center",t:"🏠 Rec Center Gym",dist:3.3,x:120,y:64,addr:"820 E 43rd St, Baltimore",phone:"410-396-6271",note:"Rec center gym up by Morgan State — gym time plus youth programs."},
+ {id:"uahouse",n:"UA House at Fayette",t:"⭐ Youth Center",dist:3.3,x:108,y:224,addr:"1100 E Fayette St, Baltimore",phone:"",note:"Youth center run by Living Classrooms (once Carmelo Anthony's center!) with sports and after-school programs — a grown-up signs you up."},
+ {id:"marshall",n:"Robert C. Marshall Recreation Center",t:"🏠 Rec Center Gym",dist:4.4,x:56,y:204,addr:"1201 Pennsylvania Ave, Baltimore",phone:"410-396-8490",note:"Indoor courts and youth leagues in Upton, plus free youth meals on weekday afternoons."},
+ {id:"druidhill",n:"Druid Hill Park Basketball Courts",t:"🌳 Outdoor Courts",dist:4.5,x:34,y:100,addr:"Druid Hill Park, Baltimore",phone:"",note:"Famous outdoor courts in Druid Hill Park — right by the Maryland Zoo! Games here are legendary."},
+ {id:"parkvilley",n:"The Y in Parkville",t:"💪 YMCA",dist:5.8,x:216,y:44,addr:"8910 Waltham Woods Rd, Parkville",phone:"410-663-1300",note:"A huge Y with open gym and pickup basketball. A grown-up needs a membership or guest pass."},
+ {id:"backriver",n:"Back River Community Center",t:"🦁 Lady Lions Home!",dist:7.0,x:292,y:196,addr:"801 Back River Neck Rd, Essex",phone:"410-887-0217",note:"HOME of the Baltimore Lady Lions girls' program — and the Turkey Tip-Off! Indoor courts and nightly girls' practices."}
 ];
 let selectedPlace=null;
 function placesMapSVG(){
@@ -1606,6 +1638,10 @@ function selectPlace(id,scroll){
   renderPlaces();
   const d=$("placeDetail");
   if(d&&scroll)d.scrollIntoView({behavior:scrollBehavior(),block:"nearest"});
+  if(scroll){
+    const row=document.querySelector(`[data-place-row="${id}"]`);
+    if(row){row.classList.add("row-flash");setTimeout(()=>row.classList.remove("row-flash"),1700);}
+  }
 }
 function renderPlaces(){
   const wrap=$("placesMapWrap");if(!wrap)return;
@@ -1642,7 +1678,7 @@ function renderPlaces(){
         save();renderPlaces();
       });
       const dc=$("distCount");
-      if(dc&&!prefersReducedMotion()){
+      if(dc){
         const target=p.dist,t0=performance.now();
         const tick=(now)=>{const k=Math.min(1,(now-t0)/480);dc.textContent=(target*(0.55+0.45*k)).toFixed(1);if(k<1&&selectedPlace&&selectedPlace.id===p.id)requestAnimationFrame(tick);else dc.textContent=target.toFixed(1);};
         requestAnimationFrame(tick);
@@ -1670,12 +1706,12 @@ function spinForPlace(){
 function showUpdateModal(){
   const m=$("updateModal");if(!m)return;
   m.hidden=false;
+  nealaSyncNav();
   launchConfetti(22);
 }
 function closeUpdateModal(goMap){
-  const m=$("updateModal");if(m)m.hidden=true;
+  const m=$("updateModal");if(m)m.hidden=true;nealaSyncNav();
   if(state.seenUpdate!==UPDATE_VERSION){state.seenUpdate=UPDATE_VERSION;save();}
-  setTimeout(showDashboard,320);
 }
 /* ================= PICTURE GALLERY + EXTRAS (Kitty Blue update) ================= */
 function kittyFigure(prop){
@@ -1782,10 +1818,11 @@ function metroClick(accent){
   if(!soundIsOn())return;
   try{
     const ctx=ensureAudioCtx();if(!ctx)return;
-    const t=ctx.currentTime,osc=ctx.createOscillator(),gain=ctx.createGain();
-    osc.type="square";osc.frequency.setValueAtTime(accent?1320:880,t);
-    gain.gain.setValueAtTime(0.0001,t);gain.gain.exponentialRampToValueAtTime(accent?0.14:0.10,t+0.005);gain.gain.exponentialRampToValueAtTime(0.0001,t+0.07);
-    osc.connect(gain);gain.connect(ctx.destination);osc.start(t);osc.stop(t+0.08);
+    const t=ctx.currentTime,osc=ctx.createOscillator(),gain=ctx.createGain(),lp=ctx.createBiquadFilter();
+    lp.type="lowpass";lp.frequency.setValueAtTime(3600,t);
+    osc.type="triangle";osc.frequency.setValueAtTime(accent?1320:880,t);
+    gain.gain.setValueAtTime(0.0001,t);gain.gain.exponentialRampToValueAtTime(accent?0.13:0.09,t+0.005);gain.gain.exponentialRampToValueAtTime(0.0001,t+0.07);
+    osc.connect(lp);lp.connect(gain);gain.connect(ctx.destination);osc.start(t);osc.stop(t+0.08);
   }catch(e){/* Click is a nice-to-have — the flashing light still keeps the beat. */}
 }
 function renderMetronome(){
@@ -1840,7 +1877,7 @@ function streakOf(sessions){
 function goto(v){
   document.querySelectorAll(".view").forEach(el=>el.classList.toggle("active",el.id==="view-"+v));
   document.querySelectorAll("nav button").forEach(b=>{const on=b.dataset.goto===v;b.classList.toggle("on",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});
-  window.scrollTo({top:0,behavior:"instant"});render();renderJumpChips();
+  window.scrollTo({top:0,behavior:"instant"});render();renderJumpChips();nealaSyncNav();
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-goto]");if(b)goto(b.dataset.goto);});
 /* ================= RENDER ================= */
@@ -1849,7 +1886,7 @@ function statsHTML(t,streak){
   return `<div class="stat"><b>${t.sessions}</b><span>Sessions</span></div>
   <div class="stat"><b>${t.makes}</b><span>Shots Made</span></div>
   <div class="stat"><b>${t.minutes}</b><span>Minutes</span></div>
-  <div class="stat"><b>${t.attempts?fgPct(t)+"%":"—"}</b><span>Shooting %</span></div>`;
+  <div class="stat"><b>${combinedShooting().a?combinedShooting().pct+"%":"—"}</b><span>Shooting % (all)</span></div>`;
 }
 function renderHome(){
   const t=totals(state),streak=streakOf(state.sessions);
@@ -1982,6 +2019,7 @@ function logShotTap(made){
   t.a+=1;if(made)t.m+=1;
   state.shotLog[id]=t;shotLast={id,made};
   save();renderShotLog();
+  if(made)swishSound();
   const dr=DRILLS.find(x=>x.id===id);
   const m=$("shotLogMsg");if(m)m.textContent=(made?"🏀 Swish! ":"💪 Keep shooting! ")+(dr?dr.name:"That drill")+" is now "+t.m+"/"+t.a+" ("+shotPct(t.m,t.a)+"%).";
 }
@@ -2226,10 +2264,10 @@ function renderProgress(){
 }
 function renderDonut(){
   const fg=$("donutFg"),tx=$("donutPct");if(!fg||!tx)return;
-  const t=totals(state),C=238.76;
-  const pct=t.attempts?Math.round(100*t.makes/t.attempts):0;
-  fg.style.strokeDashoffset=String(C*(1-(t.attempts?pct/100:0)));
-  tx.textContent=t.attempts?pct+"%":"—";
+  const cs=combinedShooting(),C=238.76;
+  const pct=cs.pct;
+  fg.style.strokeDashoffset=String(C*(1-(cs.a?pct/100:0)));
+  tx.textContent=cs.a?pct+"%":"—";
 }
 /* ================= SHOT CHART HEAT MAP ================= */
 const SHOT_ZONES=[
@@ -2284,19 +2322,10 @@ function addShot(x,y){
   const msg=$("shotMsg");if(msg)msg.textContent=shotMode==="make"?"✅ Make logged! Great shot, #14!":"❌ Miss logged — the next one is going in. Keep shooting!";
 }
 /* ================= DAD'S CORNER (cycle 13) ================= */
-const TIPOFF_DATE=new Date(2026,10,21); // Turkey Tip-Off — Saturday, Nov 21, 2026
 const GEAR_KEYS=["ball","hoop","shoes"];
-function tipoffDays(){const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());return Math.round((TIPOFF_DATE-today)/86400000);}
 function renderTipoff(){
-  const days=tipoffDays();
-  const home=$("tipoffCountdown"),dad=$("tipoffDad");
-  let big,line;
-  if(days>1){big=`<p style="margin:4px 0"><span class="big">${days}</span> <b>days to go!</b></p><p class="muted" style="margin:4px 0">Plenty of time to practice, learn, and get those shoes ready. One day at a time, #14! 💪</p>`;line=`🦃 Turkey Tip-Off: <b>${days} days</b> to go (Nov 21, 2026).`;}
-  else if(days===1){big=`<p class="big" style="margin:4px 0">Tomorrow! 🎉</p><p class="muted" style="margin:4px 0">The Turkey Tip-Off is tomorrow, November 21. Lay out your gear tonight, get good sleep, and have FUN out there, #14!</p>`;line="🦃 Turkey Tip-Off is <b>tomorrow</b> (Nov 21, 2026) — gear ready tonight!";}
-  else if(days===0){big=`<p class="big" style="margin:4px 0">It's TODAY! 🦃🏀</p><p class="muted" style="margin:4px 0">Turkey Tip-Off day — November 21, 2026. Be brave, cheer for your teammates, and enjoy every minute, #14!</p>`;line="🦃 Turkey Tip-Off is <b>TODAY</b> (Nov 21, 2026). Let's go, #14!";}
-  else{big=`<p class="big" style="font-size:22px;margin:4px 0">The big day happened! 🦃🏀</p><p class="muted" style="margin:4px 0">The Turkey Tip-Off was November 21, 2026. However it went, showing up and playing makes you a real player, #14. Keep practicing!</p>`;line="🦃 The Turkey Tip-Off was Nov 21, 2026 — it's in the books!";}
-  if(home)home.innerHTML=big;
-  if(dad)dad.innerHTML=line;
+  const dad=$("tipoffDad");
+  if(dad)dad.innerHTML="🦃 The Turkey Tip-Off was Nov 21, 2026 — it's in the books! Ne'ala's first tournament: showing up and playing brave is what made it count. 💛";
 }
 const PACKING_KEYS=["jersey","shorts","shoes","water","snack","ball","hair"];
 function renderPacking(){
@@ -2439,7 +2468,7 @@ function renderGames(){
   <p class="small muted" style="margin:10px 0 0">⏱️ ${t.minutes} total minutes played • Per game averages: ${per(t.points)} points • ${per(t.rebounds)} rebounds • ${per(t.assists)} assists. Totals add up all by themselves as you log games — great season building, #14! 🏀</p>`;
   listEl.innerHTML=games.map(g=>`<div class="coach-note"><b>${escapeHtml(g.date)}</b> — vs ${escapeHtml(g.opponent)}<div style="margin-top:6px;line-height:1.5">🏀 ${+g.points||0} points • 🧲 ${+g.rebounds||0} rebounds • 🤝 ${+g.assists||0} assists • ⏱️ ${+g.minutes||0} minutes</div><div class="note-actions"><button type="button" class="btn ghost" data-game-del="${g.id}" aria-label="Delete game against ${escapeHtml(g.opponent)} on ${escapeHtml(g.date)}">🗑️ Delete Game</button></div></div>`).join("");
 }
-function render(){applyTextSize();applyCalmMode();applyPersonalization();applySoundSetting();renderMetronome();renderHome();renderPlaces();renderTipoff();renderPacking();renderWeeklyPlan();renderWeeklyGoals();renderDrills(currentSkill);renderLogForm();renderShotLog();renderGames();renderLearn(currentLearn);renderProgress();renderShotChart();renderGear();renderCoachNotes();renderDataSafety();applyTextSize();applyCalmMode();applyPersonalization();applySoundSetting();renderMetronome();}
+function render(){applyTextSize();applyPersonalization();applySoundSetting();renderMetronome();renderHome();renderPlaces();renderTipoff();renderPacking();renderWeeklyPlan();renderWeeklyGoals();renderDrills(currentSkill);renderLogForm();renderShotLog();renderGames();renderLearn(currentLearn);renderProgress();renderShotChart();renderGear();renderCoachNotes();renderDataSafety();applyTextSize();applyPersonalization();applySoundSetting();renderMetronome();}
 function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 /* ================= INTERACTIONS ================= */
 let currentSkill="all",currentLearn="all";
@@ -2517,7 +2546,7 @@ $("champArea").addEventListener("click",e=>{
     document.body.classList.add("printing-cert");
     const cleanup=()=>document.body.classList.remove("printing-cert");
     window.addEventListener("afterprint",cleanup,{once:true});
-    window.print();
+    nealaPrint();
     setTimeout(cleanup,1000);
     return;
   }
@@ -2630,7 +2659,7 @@ $("weeklyGoalsReset").addEventListener("click",()=>{
 });
 $("weeklyGoalsCancel").addEventListener("click",()=>{editingWeeklyGoals=false;renderWeeklyGoals();});
 document.addEventListener("click",e=>{
-  const del=e.target.closest("[data-del]");if(del){state.sessions=state.sessions.filter(x=>x.id!==+del.dataset.del);save();render();return;}
+  const del=e.target.closest("[data-del]");if(del){askDeletePractice(+del.dataset.del);return;}
   const les=e.target.closest("[data-lesson]");if(les){const id=les.dataset.lesson;state.lessonsDone=state.lessonsDone.includes(id)?state.lessonsDone.filter(x=>x!==id):[...state.lessonsDone,id];save();render();return;}
   const rt=e.target.closest("[data-retake]");if(rt){quizState[rt.dataset.retake]={answered:{},score:0};render();return;}
   const qb=e.target.closest("[data-quiz]");if(qb){
@@ -2657,7 +2686,6 @@ $("practiceCalendar").addEventListener("click",e=>{
 });
 function unlockedBadgeIds(){return new Set(BADGES.filter(b=>{try{return b.test(state);}catch(e){return false;}}).map(b=>b.id));}
 function launchConfetti(n){
-  if(prefersReducedMotion())return;
   const colors=["#38bdf8","#f472b6","#fbbf24","#ff7a1a","#4ade80","#e0f2fe"];
   for(let i=0;i<(n||24);i++){
     const p=document.createElement("span");
@@ -2680,7 +2708,7 @@ function showBadgeCelebration(newBadges){
   const emojis=["⭐","🎉","🏀","✨","🌟"];
   const colors=["#fbbf24","#ff7a1a","#2dd4bf","#f472b6","#4ade80"];
   let pieces="";
-  for(let i=0;i<(prefersReducedMotion()?0:28);i++){
+  for(let i=0;i<28;i++){
     const left=(i*37)%100,delay=((i*13)%10)/10,dur=(2.1+((i*7)%6)/10).toFixed(1);
     if(i%3===0)pieces+=`<span class="piece square" style="left:${left}%;background:${colors[i%colors.length]};animation-delay:${delay}s;animation-duration:${dur}s"></span>`;
     else pieces+=`<span class="piece" style="left:${left}%;animation-delay:${delay}s;animation-duration:${dur}s">${emojis[i%emojis.length]}</span>`;
@@ -2688,6 +2716,7 @@ function showBadgeCelebration(newBadges){
   wrap.innerHTML=pieces+`<div class="burst-card">🏅 New Badge${newBadges.length>1?"s":""} Unlocked!${newBadges.map(b=>`<span>${b.icon} ${escapeHtml(b.name)} — ${escapeHtml(b.desc)}</span>`).join("")}<span style="color:var(--muted);font-size:13px">Amazing work, #14! Check all your badges on Progress 📈</span></div>`;
   document.body.appendChild(wrap);
   launchConfetti(30);
+  try{cheerSound();}catch(e){}
   setTimeout(()=>{if(wrap.parentNode)wrap.remove();},3400);
 }
 $("logForm").addEventListener("submit",e=>{
@@ -2764,11 +2793,12 @@ function timerBeep(){
     const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
     timerAudioCtx=timerAudioCtx||new AC();
     if(timerAudioCtx.state==="suspended")timerAudioCtx.resume();
-    [0,0.35,0.7].forEach(offset=>{
+    [0,0.55].forEach(offset=>{
       const osc=timerAudioCtx.createOscillator(),gain=timerAudioCtx.createGain(),t=timerAudioCtx.currentTime+offset;
-      osc.type="sine";osc.frequency.setValueAtTime(880,t);
-      gain.gain.setValueAtTime(0.0001,t);gain.gain.exponentialRampToValueAtTime(0.12,t+0.03);gain.gain.exponentialRampToValueAtTime(0.0001,t+0.28);
-      osc.connect(gain);gain.connect(timerAudioCtx.destination);osc.start(t);osc.stop(t+0.3);
+      osc.type="sawtooth";osc.frequency.setValueAtTime(185,t);
+      const lp=timerAudioCtx.createBiquadFilter();lp.type="lowpass";lp.frequency.setValueAtTime(900,t);
+      gain.gain.setValueAtTime(0.0001,t);gain.gain.exponentialRampToValueAtTime(0.15,t+0.02);gain.gain.setValueAtTime(0.15,t+0.38);gain.gain.exponentialRampToValueAtTime(0.0001,t+0.45);
+      osc.connect(lp);lp.connect(gain);gain.connect(timerAudioCtx.destination);osc.start(t);osc.stop(t+0.46);
     });
   }catch(e){/* Beep is a nice-to-have — timer still finishes silently. */}
 }
@@ -2907,7 +2937,7 @@ $("gameList").addEventListener("click",e=>{
 });
 $("printSummaryBtn").addEventListener("click",()=>{
   renderPrintSummary();
-  window.print();
+  nealaPrint();
 });
 /* ================= SHARE THE WEEK (cycle 27) ================= */
 function buildShareWeekText(){
@@ -2974,34 +3004,32 @@ function buildPracticeCsv(sessions){
 }
 $("csvExportBtn").addEventListener("click",()=>{
   const sessions=Array.isArray(state.sessions)?state.sessions:[];
-  if(!sessions.length){$("csvExportMsg").textContent="No practices logged yet — log a practice first, then this button will download her whole history, #14! 📓";return;}
+  if(!sessions.length){$("csvExportMsg").textContent="No practices logged yet — log a practice first, then this button will save her whole history, #14! 📓";return;}
   try{
     const csv=buildPracticeCsv(sessions);
-    const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"});
-    const url=URL.createObjectURL(blob);
-    const a=document.createElement("a");
-    a.href=url;a.download="neala-hoops-practice-history-"+dayStr(new Date())+".csv";
-    document.body.appendChild(a);a.click();a.remove();
-    setTimeout(()=>URL.revokeObjectURL(url),2000);
-    $("csvExportMsg").textContent=`✅ Downloaded! ${sessions.length} practice${sessions.length===1?"":"s"} in one spreadsheet file — open it in Sheets or Excel anytime, Coach. 📋`;
+    const ok=nealaSaveFile("neala-hoops-practice-history-"+dayStr(new Date())+".csv","\uFEFF"+csv,"text/csv;charset=utf-8");
+    $("csvExportMsg").textContent=ok?`✅ Saved to Downloads! ${sessions.length} practice${sessions.length===1?"":"s"} in one spreadsheet file — open it in Sheets or Excel anytime, Coach. 📋`:"Hmm, the CSV couldn't be saved on this device. Nothing was changed — try again, Coach.";
   }catch(err){
-    $("csvExportMsg").textContent="Hmm, the CSV download didn't work on this browser. Nothing was changed — try again, Coach.";
+    $("csvExportMsg").textContent="Hmm, the CSV couldn't be saved on this device. Nothing was changed — try again, Coach.";
   }
 });
 $("exportBtn").addEventListener("click",()=>{
+  const prevExportAt=state.lastExportAt;
   try{
-    state.lastExportAt=new Date().toISOString();save();
+    state.lastExportAt=new Date().toISOString();
     const payload={app:"Ne'ala Hoops #14",kind:"neala-hoops-backup",version:1,exportedAt:state.lastExportAt,data:state};
-    const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
-    const url=URL.createObjectURL(blob);
-    const a=document.createElement("a");
-    a.href=url;a.download="neala-hoops-backup-"+dayStr(new Date())+".json";
-    document.body.appendChild(a);a.click();a.remove();
-    setTimeout(()=>URL.revokeObjectURL(url),2000);
-    $("backupMsg").textContent="✅ Backup saved! Keep that file somewhere safe — it has all of Ne'ala's progress in it.";
+    const ok=nealaSaveFile("neala-hoops-backup-"+dayStr(new Date())+".json",JSON.stringify(payload,null,2),"application/json");
+    if(!ok){
+      state.lastExportAt=prevExportAt;save();
+      $("backupMsg").textContent="Hmm, the backup couldn't be saved on this device. Nothing was changed — try again, Coach.";
+      return;
+    }
+    save();
+    $("backupMsg").textContent="✅ Backup saved to Downloads! Keep that file somewhere safe — it has all of Ne'ala's progress in it.";
     renderDataSafety();
   }catch(err){
-    $("backupMsg").textContent="Hmm, the export didn't work on this browser. Nothing was changed — try again, Coach.";
+    state.lastExportAt=prevExportAt;try{save();}catch(e){}
+    $("backupMsg").textContent="Hmm, the backup couldn't be saved on this device. Nothing was changed — try again, Coach.";
   }
 });
 let pendingImport=null;
@@ -3070,13 +3098,14 @@ $("fsToggle").addEventListener("click",()=>{
   if(document.fullscreenElement){document.exitFullscreen();}
   else if(document.documentElement.requestFullscreen){document.documentElement.requestFullscreen().catch(()=>{});}
 });
-document.addEventListener("fullscreenchange",()=>{const b=$("fsToggle");if(b){const on=!!document.fullscreenElement;b.textContent=on?"⛶ Exit Full":"⛶ Fullscreen";b.setAttribute("aria-pressed",on?"true":"false");}});
+document.addEventListener("fullscreenchange",()=>{const b=$("fsToggle");if(b){const on=!!document.fullscreenElement;b.textContent=on?"✕":"⛶";b.setAttribute("aria-pressed",on?"true":"false");b.setAttribute("aria-label",on?"Exit fullscreen":"Toggle fullscreen");}});
 $("scrollTopBtn").addEventListener("click",()=>{window.scrollTo({top:0,behavior:scrollBehavior()});});
 $("scrollBotBtn").addEventListener("click",()=>{window.scrollTo({top:document.documentElement.scrollHeight,behavior:scrollBehavior()});});
 /* Install (PWA) */
 let deferredInstall=null;
 function showInstallCard(){
   const card=$("installCard");if(!card)return;
+  if(window.NealaBridge){card.hidden=true;return;}
   const standalone=(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||window.navigator.standalone===true;
   if(standalone){card.hidden=true;return;}
   card.hidden=false;
@@ -3123,7 +3152,7 @@ $("sgShootBtn").addEventListener("click",()=>{
     if(SG.streak>(state.shootBest||0)){state.shootBest=SG.streak;save();}
     SG.speed=Math.min(3.6,1.5+SG.streak*0.18);
     if(msg)msg.textContent=SG.streak>=3?`🔥 SWISH! ${SG.streak} in a row — you're on FIRE, #14!`:"🎉 SWISH! Nothing but net!";
-    try{metroClick(true);}catch(e){}
+    swishSound();
     if(SG.streak>=3)launchConfetti(12);
   }else{
     if(msg)msg.textContent=SG.pos<SG.zoneC?"So close — a little early! Wait for the green. 💪":"So close — just a hair late! Watch the marker. 💪";
@@ -3134,19 +3163,19 @@ $("sgShootBtn").addEventListener("click",()=>{
 });
 sgRender();
 const spinBtn=$("placeSpinBtn");if(spinBtn)spinBtn.addEventListener("click",spinForPlace);
-const updGo=$("updateGoBtn");if(updGo)updGo.addEventListener("click",()=>closeUpdateModal(true));
+const updGo=$("updateGoBtn");if(updGo)updGo.addEventListener("click",()=>{closeUpdateModal(true);showDashboard();});
 const updClose=$("updateCloseBtn");if(updClose)updClose.addEventListener("click",()=>closeUpdateModal(false));
 const updRe=$("updateReopenBtn");if(updRe)updRe.addEventListener("click",showUpdateModal);
 const pmw=$("placesMapWrap");
 if(pmw){
-  pmw.addEventListener("click",e=>{const g=e.target.closest("[data-pin]");if(g)selectPlace(g.getAttribute("data-pin"),false);});
-  pmw.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){const g=e.target.closest("[data-pin]");if(g){e.preventDefault();selectPlace(g.getAttribute("data-pin"),false);}}});
+  pmw.addEventListener("click",e=>{const g=e.target.closest("[data-pin]");if(g)selectPlace(g.getAttribute("data-pin"),true);});
+  pmw.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){const g=e.target.closest("[data-pin]");if(g){e.preventDefault();selectPlace(g.getAttribute("data-pin"),true);}}});
 }
 const pll=$("placesList");
 if(pll)pll.addEventListener("click",e=>{const b=e.target.closest("[data-place-row]");if(b)selectPlace(b.getAttribute("data-place-row"),true);});
 const hsBtn=$("hsStartBtn");if(hsBtn)hsBtn.addEventListener("click",hsStart);
 const hsC=$("hsCourt");
-if(hsC)hsC.addEventListener("click",e=>{const g=e.target.closest("[data-hs]");if(!g||!HS.active)return;const i=+g.getAttribute("data-hs");if(i===HS.target){HS.hits++;try{metroClick(true);}catch(err){}hsNewTarget();}else{try{metroClick(false);}catch(err){}}});
+if(hsC)hsC.addEventListener("click",e=>{const g=e.target.closest("[data-hs]");if(!g||!HS.active)return;const i=+g.getAttribute("data-hs");if(i===HS.target){HS.hits++;swishSound();hsNewTarget();}else{try{metroClick(false);}catch(err){}}});
 const mmBtn=$("mmStartBtn");if(mmBtn)mmBtn.addEventListener("click",mmStart);
 const mmP=$("mmPads");if(mmP)mmP.addEventListener("click",e=>{const b=e.target.closest("[data-mm]");if(b)mmTap(+b.getAttribute("data-mm"));});
 const qbBtn=$("blitzStartBtn");if(qbBtn)qbBtn.addEventListener("click",qbStart);
@@ -3350,10 +3379,10 @@ function cheerSound(){
   try{
     const ctx=ensureAudioCtx();if(!ctx)return;
     [523,659,784,1047].forEach((f,i)=>{
-      const t=ctx.currentTime+i*0.09,osc=ctx.createOscillator(),gain=ctx.createGain();
-      osc.type="square";osc.frequency.setValueAtTime(f,t);
-      gain.gain.setValueAtTime(0.0001,t);gain.gain.exponentialRampToValueAtTime(0.12,t+0.01);gain.gain.exponentialRampToValueAtTime(0.0001,t+0.16);
-      osc.connect(gain);gain.connect(ctx.destination);osc.start(t);osc.stop(t+0.17);
+      const t=ctx.currentTime+i*0.11,osc=ctx.createOscillator(),gain=ctx.createGain();
+      osc.type="triangle";osc.frequency.setValueAtTime(f,t);
+      gain.gain.setValueAtTime(0.0001,t);gain.gain.exponentialRampToValueAtTime(0.11,t+0.03);gain.gain.exponentialRampToValueAtTime(0.0001,t+0.55);
+      osc.connect(gain);gain.connect(ctx.destination);osc.start(t);osc.stop(t+0.56);
     });
   }catch(e){}
 }
@@ -3365,9 +3394,10 @@ function openCheer(){
   const sub=$("cheerSub");if(sub)sub.textContent=`Cheers heard so far: ${state.cheerCount} 📣`;
   const line=$("cheerCountLine");if(line)line.textContent=`Cheers heard so far: ${state.cheerCount} 📣`;
   m.hidden=false;
+  nealaSyncNav();
   launchConfetti(30);cheerSound();
 }
-function closeCheer(){const m=$("cheerModal");if(m)m.hidden=true;}
+function closeCheer(){const m=$("cheerModal");if(m)m.hidden=true;nealaSyncNav();}
 /* ================= MENUS + CARDS (2026-11-15 update) ================= */
 const MENU_DEFAULTS={home:"today",train:"games",log:"practice",learn:"lessons",progress:"stats"};
 const menuState={...MENU_DEFAULTS};
@@ -3409,7 +3439,7 @@ function printForms(key){
   document.body.classList.add("printing-forms");
   const cleanup=()=>document.body.classList.remove("printing-forms");
   window.addEventListener("afterprint",cleanup,{once:true});
-  window.print();
+  nealaPrint();
   setTimeout(cleanup,1000);
 }
 buildFormPrintArea();
@@ -3418,7 +3448,7 @@ document.addEventListener("click",e=>{
   const b=e.target.closest("[data-print-form]");if(!b)return;
   printForms(b.getAttribute("data-print-form"));
 });
-applyTextSize();applyCalmMode();
+applyTextSize();
 /* ================= MAKE IT HERS CONTROLS (cycle 25) ================= */
 $("accentChips").addEventListener("click",e=>{const b=e.target.closest("[data-accent-choice]");if(!b)return;setAccent(b.dataset.accentChoice);});
 $("kittyModeBtn").addEventListener("click",()=>{setKittyMode(!(state.kittyMode===true));});
@@ -3449,13 +3479,125 @@ $("metroStartStop").addEventListener("click",()=>{metroRunning?stopMetronome():s
 $("metroBpm").addEventListener("input",e=>{setMetronomeBpm(e.target.value);});
 $("metroPresets").addEventListener("click",e=>{const b=e.target.closest("[data-metro-preset]");if(!b)return;setMetronomeBpm(+b.dataset.metroPreset);const msg=$("metroMsg");if(msg)msg.textContent="🥁 Beat speed set to "+metroBpm()+" BPM — tap Start the Beat when you're ready!";});
 applySoundSetting();renderMetronome();
+/* ================= v1.1.0 — FILES, PRINT, BACK, DELETE ================= */
+const IN_APK=!!(window.NealaBridge&&typeof NealaBridge.saveTextFile==="function");
+if(IN_APK)document.body.classList.add("in-apk");
+function nealaSaveFile(name,content,mime){
+  if(IN_APK){try{return !!NealaBridge.saveTextFile(name,String(content));}catch(e){return false;}}
+  try{
+    const blob=new Blob([content],{type:mime||"text/plain;charset=utf-8"});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),2000);
+    return true;
+  }catch(e){return false;}
+}
+function nealaPrint(){
+  if(IN_APK&&typeof NealaBridge.printPage==="function"){try{NealaBridge.printPage();return;}catch(e){}}
+  window.print();
+}
+function swishSound(){
+  if(!soundIsOn())return;
+  try{
+    const ctx=ensureAudioCtx();if(!ctx)return;
+    const t=ctx.currentTime,dur=0.3;
+    const buf=ctx.createBuffer(1,Math.floor(ctx.sampleRate*dur),ctx.sampleRate);
+    const d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);
+    const srcB=ctx.createBufferSource();srcB.buffer=buf;
+    const bp=ctx.createBiquadFilter();bp.type="bandpass";bp.Q.value=1.1;
+    bp.frequency.setValueAtTime(950,t);bp.frequency.exponentialRampToValueAtTime(320,t+dur);
+    const g=ctx.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.22,t+0.05);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    srcB.connect(bp);bp.connect(g);g.connect(ctx.destination);srcB.start(t);
+  }catch(e){}
+}
+function nealaSyncNav(){
+  if(!IN_APK||typeof NealaBridge.setNavState!=="function")return;
+  const modalOpen=["dashModal","updateModal","cheerModal","confirmModal"].some(id=>{const m=$(id);return m&&!m.hidden;});
+  const active=document.querySelector("nav button.on");
+  const onHome=!active||active.dataset.goto==="home";
+  try{NealaBridge.setNavState(modalOpen,onHome);}catch(e){}
+}
+window.__nealaCloseTopModal=function(){
+  const order=["confirmModal","cheerModal","dashModal","updateModal"];
+  for(const id of order){const m=$(id);if(m&&!m.hidden){
+    if(id==="dashModal")closeDashboard();
+    else if(id==="updateModal")closeUpdateModal(false);
+    else if(id==="cheerModal")closeCheer();
+    else m.hidden=true;
+    nealaSyncNav();return true;
+  }}
+  return false;
+};
+window.__nealaGoHome=function(){goto("home");nealaSyncNav();};
+setInterval(nealaSyncNav,600);
+/* In-app confirm (works in the app shell, big kid-proof targets) */
+let confirmAction=null;
+function askConfirm(text,yesLabel,fn){
+  const m=$("confirmModal");
+  if(!m){if(confirm(text))fn();return;}
+  $("confirmText").textContent=text;
+  $("confirmYesBtn").textContent=yesLabel;
+  confirmAction=fn;m.hidden=false;nealaSyncNav();
+}
+$("confirmYesBtn").addEventListener("click",()=>{const m=$("confirmModal");if(m)m.hidden=true;const fn=confirmAction;confirmAction=null;nealaSyncNav();if(fn)fn();});
+$("confirmNoBtn").addEventListener("click",()=>{const m=$("confirmModal");if(m)m.hidden=true;confirmAction=null;nealaSyncNav();});
+/* Practice delete: confirm + 10-second undo */
+let lastDeleted=null,undoTimer=null,undoRestore=null;
+function showUndoBar(msg,fn){
+  const bar=$("undoBar");if(!bar)return;
+  $("undoMsg").textContent=msg;undoRestore=fn;bar.hidden=false;
+  clearTimeout(undoTimer);
+  undoTimer=setTimeout(()=>{bar.hidden=true;lastDeleted=null;undoRestore=null;},10000);
+}
+$("undoBtn").addEventListener("click",()=>{const bar=$("undoBar");if(bar)bar.hidden=true;clearTimeout(undoTimer);const fn=undoRestore;undoRestore=null;if(fn)fn();lastDeleted=null;});
+function askDeletePractice(id){
+  const s=(state.sessions||[]).find(x=>x.id===id);if(!s)return;
+  askConfirm(`Delete the practice from ${s.date} (${+s.minutes||0} min • ${+s.makes||0}/${+s.attempts||0} shooting)? You get 10 seconds to undo it after.`,"🗑️ Yes, delete it",()=>{
+    const idx=state.sessions.findIndex(x=>x.id===id);if(idx<0)return;
+    lastDeleted={entry:state.sessions[idx],index:idx};
+    state.sessions=state.sessions.filter(x=>x.id!==id);
+    save();render();
+    showUndoBar("Practice deleted — tap Undo to bring it back.",()=>{
+      if(!lastDeleted)return;
+      state.sessions.splice(Math.min(lastDeleted.index,state.sessions.length),0,lastDeleted.entry);
+      lastDeleted=null;save();render();
+    });
+  });
+}
+/* Safety snapshot restore (Dad's Corner) */
+const fleetRestoreBtn=$("fleetRestoreBtn");
+if(fleetRestoreBtn)fleetRestoreBtn.addEventListener("click",()=>{
+  const msg=$("fleetRestoreMsg");
+  if(typeof window.__fleetRestoreBackup!=="function"){if(msg)msg.textContent="No safety snapshot system in this version — use Export Backup above instead, Coach.";return;}
+  askConfirm("Restore the last safety snapshot? It replaces Ne'ala's progress on this device with the snapshot copy.","♻️ Yes, restore it",()=>{
+    let ok=false;try{ok=window.__fleetRestoreBackup();}catch(e){}
+    if(ok){state=load();save();render();if(msg)msg.textContent="♻️ Snapshot restored! Her progress was rolled back to the last safety snapshot.";}
+    else if(msg)msg.textContent="No safety snapshot saved yet — it builds itself as she uses the app. Nothing was changed.";
+  });
+});
+/* Memory-card drill link */
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-drill-link]");if(!b)return;
+  goto("train");openPanel("train","form");
+  setTimeout(()=>{const c=$(b.getAttribute("data-drill-link"));if(c)c.scrollIntoView({behavior:scrollBehavior(),block:"start"});},90);
+});
+/* Header condense + scroll-button idle fade */
+let nhScrollTick=false,nhIdleTimer=null;
+window.addEventListener("scroll",()=>{
+  document.body.classList.remove("scroll-idle");
+  clearTimeout(nhIdleTimer);
+  nhIdleTimer=setTimeout(()=>document.body.classList.add("scroll-idle"),2500);
+  if(nhScrollTick)return;nhScrollTick=true;
+  requestAnimationFrame(()=>{document.body.classList.toggle("scrolled",window.scrollY>40);nhScrollTick=false;});
+},{passive:true});
+nhIdleTimer=setTimeout(()=>document.body.classList.add("scroll-idle"),2500);
 /* ================= INIT ================= */
 $("fDate").value=dayStr(new Date());
 $("gDate").value=dayStr(new Date());
 $("coachNoteDate").value=dayStr(new Date());
 fillArt();
 render();
-if(state.seenUpdate!==UPDATE_VERSION)setTimeout(showUpdateModal,650);else setTimeout(showDashboard,650);
+if(state.seenUpdate!==UPDATE_VERSION)setTimeout(showUpdateModal,650);else if(state.lastDashDay!==dayStr(new Date()))setTimeout(showDashboard,650);
 </script>
 </body>
 </html>
